@@ -1,0 +1,296 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('images/title-background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.page-header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #f4ecff;
+  font-family: "Press Start 2P";
+  text-shadow: 0 0 8px rgba(141, 112, 179, 0.918);
+  z-index: 10;
+}
+
+.page-header h1 {
+  font-size: 115px;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.page-header p {
+  font-size: 25px;
+  margin-top: 6px;
+  opacity: 0.9;
+  color:rgba(70, 35, 112, 0.774)
+}
+
+.start-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.start-button img {
+  width: 1600px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.start-button:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.map-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.hotspot {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: rgba(161, 143, 206, 0.856);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 1;
+}
+
+.hotspot:hover {
+  background-color: rgba(161, 143, 206, 0.856);
+  box-shadow: 0 0 12px rgba(230, 220, 255, 0.7);
+  transform: translate(-50%, -50%) scale(1.08);
+  z-index: 10;
+}
+
+.popup {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(108, 83, 139, 0.9);
+  color: #fff;
+  padding: 20px 18px;
+  border-radius: 15px;
+  font-family: "Poppins", sans-serif;
+  font-size: 17.5px;
+  width: 320px;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 6px 15px rgba(80, 40, 130, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 11;
+}
+
+.popup-down {
+  bottom: auto;
+  top: 80px;
+}
+
+.popup-up {
+  top: auto;
+  bottom: 80px;
+}
+
+.hotspot:hover .popup-down {
+  transform: translateX(-50%) translateY(5px);
+}
+
+.popup-text strong {
+  font-size: 22px;
+  display: block;
+  margin-bottom: 8px;
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(214, 185, 238, 0.8);
+}
+
+
+.popup-image {
+  width: 85%;
+  height: auto;
+  border-radius: 9px;
+  margin-bottom: 9px;
+}
+
+
+.popup-text {
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.popup-video {
+  width: 85%;
+  height: auto;
+  border-radius: 9px;
+  margin-bottom: 9px;
+  object-fit: cover;
+}
+
+.hotspot:hover .popup {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+#menu-toggle:checked + .menu-button + .side-menu {
+  right: 0;
+}
+
+.menu-button {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+  z-index: 1001;
+  transition: transform 0.2s ease;
+  background: rgba(108, 83, 139, 0.85);
+  padding: 6px 12px;
+  border-radius: 8px;
+  user-select: none;
+}
+
+.menu-button:hover {
+  transform: scale(1.1);
+  background: rgba(130, 100, 170, 0.9);
+}
+
+.close-button {
+  font-size: 30px;
+  cursor: pointer;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: white;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -350px;
+  width: 300px;
+  height: 100vh;
+  background-color: rgba(112, 99, 136, 0.96);
+  color: white;
+  padding: 25px;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.4);
+  transition: right 0.4s ease;
+  z-index: 1000;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  z-index: 1000;
+}
+
+.close-button {
+  font-size: 30px;
+  cursor: pointer;
+  align-self: flex-end;
+  color: white;
+  margin-bottom: 10px;
+  user-select: none;
+}
+
+.side-menu h2 {
+  margin: 0 0 20px 0;
+  font-size: 24px;
+  border-bottom: 2px solid rgba(230, 220, 255, 0.4);
+  padding-bottom: 10px;
+}
+
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.side-menu ul li {
+  margin: 20px 0;
+}
+
+.side-menu ul li a {
+  color: #e8dcff;
+  text-decoration: none;
+  font-size: 18px;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.side-menu ul li a:hover {
+  color: #fff;
+  text-shadow: 0 0 8px rgba(220, 180, 255, 0.8);
+}
+
+#menu-toggle:checked + .menu-button + .side-menu {
+  right: 0;
+}
+
+.about-section {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(230, 220, 255, 0.3);
+  font-size: 19px;
+  line-height: 1.4;
+  color: #fff;
+  text-align: justify;
+}
+.about-section h3 {
+  font-size: 21px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.menu-logo {
+  margin-top: auto;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(230, 220, 255, 0.3);
+}
+
+.menu-logo img {
+  width: 100px;
+  height: auto;
+  opacity: 0.9;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-logo img:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
